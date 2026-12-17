@@ -21,8 +21,11 @@ public class UzayIstasyon {
                     + " Model: " + Araclar[i].GetModel()
                     + " Görev Durumu: " + Araclar[i].GetGorevdeMi()
                     + " Depo: " + String.format("%.0f/%.0f",
-                    Araclar[i].GetYakitMiktari(),
+                    Araclar[i].GetMadenMiktari(),
                     Araclar[i].GetDepoKapasitesi())
+                    + " Yakıt Deposu: " + String.format("%.0f/%.0f",
+                    Araclar[i].GetYakitMiktari(),
+                    Araclar[i].GetYakitKapasitesi())
                     + "\n");
         }
     }
