@@ -5,9 +5,16 @@ import java.util.Scanner;
 public class UzayIstasyon {
     private final UzayAraci[] Araclar;
     private int AracSayisi = 0;
+    private final gezegen[] Gezegenler;
 
     public UzayIstasyon() {
         Araclar = new UzayAraci[10];
+
+        Gezegenler = new gezegen[] {
+                new gezegen("Mars", 25, "Demir", 50000),
+                new gezegen("Venüs", 35, "Titanyum", 35000),
+                new gezegen("Merkür", 15, "Nikel", 42000)
+        };
     }
 
     public void AracGoruntule() {
