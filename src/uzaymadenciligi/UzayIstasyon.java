@@ -46,7 +46,7 @@ public class UzayIstasyon {
 
         UzayAraci secilenArac = Araclar[aracSecim - 1];
 
-        System.out.println("\\nSeçilen araç: " + secilenArac.GetAd()
+        System.out.println("\nSeçilen araç: " + secilenArac.GetAd()
                 + " (" + secilenArac.GetModel() + ")");
         System.out.println("""
                 --- ARAÇ İŞLEMLERİ ---
