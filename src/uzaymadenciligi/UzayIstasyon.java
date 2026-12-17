@@ -3,42 +3,42 @@ package uzaymadenciligi;
 import java.util.Scanner;
 
 public class UzayIstasyon {
-    private final UzayAraci[] Araclar;
-    private int AracSayisi = 0;
-    private final gezegen[] Gezegenler;
+    private final UzayAraci[] araclar;
+    private int aracSayisi = 0;
+    private final gezegen[] gezegenler;
 
     public UzayIstasyon() {
-        Araclar = new UzayAraci[10];
+        araclar = new UzayAraci[10];
 
-        Gezegenler = new gezegen[] {
+        gezegenler = new gezegen[] {
                 new gezegen("Mars", 25, "Demir", 50000),
                 new gezegen("Venüs", 35, "Titanyum", 35000),
                 new gezegen("Merkür", 15, "Nikel", 42000)
         };
     }
 
-    public void AracGoruntule() {
-        if (AracSayisi <= 0) {
+    public void aracGoruntule() {
+        if (aracSayisi <= 0) {
             System.out.println("Hangarda araç yok.");
             return;
         }
 
-        for (int i = 0; i < AracSayisi; i++) {
-            System.out.println("Ad: " + Araclar[i].GetAd()
-                    + " Model: " + Araclar[i].GetModel()
-                    + " Görev Durumu: " + Araclar[i].GetGorevdeMi()
+        for (int i = 0; i < aracSayisi; i++) {
+            System.out.println("ad: " + araclar[i].getAd()
+                    + " model: " + araclar[i].getModel()
+                    + " Görev Durumu: " + araclar[i].getGorevdeMi()
                     + " Depo: " + String.format("%.0f/%.0f",
-                    Araclar[i].GetMadenMiktari(),
-                    Araclar[i].GetDepoKapasitesi())
+                    araclar[i].getMadenMiktari(),
+                    araclar[i].getDepoKapasitesi())
                     + " Yakıt Deposu: " + String.format("%.0f/%.0f",
-                    Araclar[i].GetYakitMiktari(),
-                    Araclar[i].GetYakitKapasitesi())
+                    araclar[i].getYakitMiktari(),
+                    araclar[i].getYakitKapasitesi())
                     + "\n");
         }
     }
 
-    public void AracSecimiVeIslemMenusu(Scanner sc) {
-        if (AracSayisi == 0) {
+    public void aracSecimiVeIslemMenusu(Scanner sc) {
+        if (aracSayisi == 0) {
             System.out.println("Seçilebilecek araç yok.");
             return;
         }
@@ -46,15 +46,15 @@ public class UzayIstasyon {
         System.out.println("İşlem yapmak istediğiniz aracın numarasını giriniz:");
         int aracSecim = sc.nextInt();
 
-        if (aracSecim < 1 || aracSecim > AracSayisi) {
+        if (aracSecim < 1 || aracSecim > aracSayisi) {
             System.out.println("Geçersiz araç numarası!");
             return;
         }
 
-        UzayAraci secilenArac = Araclar[aracSecim - 1];
+        UzayAraci secilenArac = araclar[aracSecim - 1];
 
-        System.out.println("\nSeçilen araç: " + secilenArac.GetAd()
-                + " (" + secilenArac.GetModel() + ")");
+        System.out.println("\nSeçilen araç: " + secilenArac.getAd()
+                + " (" + secilenArac.getModel() + ")");
         System.out.println("""
                 --- ARAÇ İŞLEMLERİ ---
                 1-) Yakıt al.
@@ -85,16 +85,16 @@ public class UzayIstasyon {
         }
     }
 
-    public void AracEkle() {
-        if (AracSayisi >= Araclar.length) {
+    public void aracEkle() {
+        if (aracSayisi >= araclar.length) {
             System.out.println("Hangar dolu! Daha fazla araç ekleyemezsiniz.");
             return;
         }
 
-        Scanner Sc = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
         System.out.println("Ekleyeceğiniz aracın ismini giriniz:");
-        String Ad = Sc.nextLine();
+        String ad = sc.nextLine();
 
         System.out.println("""
                 Ekleyeceğiniz aracın modelini seçiniz.
@@ -109,50 +109,50 @@ public class UzayIstasyon {
                 -6-Maden Gemisi(MK3)---
                 """);
 
-        int Secim = Sc.nextInt();
+        int secim = sc.nextInt();
 
-        String ModelAdi = "";
-        double DepoKapasitesi=0;
-        double Hiz=0;
-        double YakitMiktari=0;
+        String modelAdi = "";
+        double depoKapasitesi=0;
+        double hiz=0;
+        double yakitMiktari=0;
         double yakitKapasitesi=1000;
-        switch (Secim) {
-            case 1: ModelAdi = "TG.MK1"; break;
-            case 2: ModelAdi = "TG.MK2"; break;
-            case 3: ModelAdi = "TG.MK3"; break;
-            case 4: ModelAdi = "MG.MK1"; break;
-            case 5: ModelAdi = "MG.MK2"; break;
-            case 6: ModelAdi = "MG.MK3"; break;
+        switch (secim) {
+            case 1: modelAdi = "TG.MK1"; break;
+            case 2: modelAdi = "TG.MK2"; break;
+            case 3: modelAdi = "TG.MK3"; break;
+            case 4: modelAdi = "MG.MK1"; break;
+            case 5: modelAdi = "MG.MK2"; break;
+            case 6: modelAdi = "MG.MK3"; break;
 
             default:
                 System.out.println("Geçersiz model seçimi!");
                 return;
         }
 
-        switch (ModelAdi) {
+        switch (modelAdi) {
             case "TG.MK1":
-                DepoKapasitesi=2000;
-                Hiz=10;
+                depoKapasitesi=2000;
+                hiz=10;
                 break;
             case "TG.MK2":
-                DepoKapasitesi=4000;
-                Hiz=15;
+                depoKapasitesi=4000;
+                hiz=15;
                 break;
             case "TG.MK3":
-                DepoKapasitesi=10000;
-                Hiz=20;
+                depoKapasitesi=10000;
+                hiz=20;
                 break;
             case "MG.MK1":
-                DepoKapasitesi=1000;
-                Hiz=30;
+                depoKapasitesi=1000;
+                hiz=30;
                 break;
             case "MG.MK2":
-                DepoKapasitesi=1200;
-                Hiz=40;
+                depoKapasitesi=1200;
+                hiz=40;
                 break;
             case "MG.MK3":
-                DepoKapasitesi=1300;
-                Hiz=50;
+                depoKapasitesi=1300;
+                hiz=50;
                 break;
 
             default:
@@ -160,8 +160,8 @@ public class UzayIstasyon {
                 return;
         }
 
-        Araclar[AracSayisi] = new UzayAraci(ModelAdi,Ad,DepoKapasitesi,YakitMiktari,Hiz,false,yakitKapasitesi);
-        AracSayisi++;
+        araclar[aracSayisi] = new UzayAraci(modelAdi,ad,depoKapasitesi,yakitMiktari,hiz,false,yakitKapasitesi);
+        aracSayisi++;
 
         System.out.println("Araç başarıyla eklendi!");
     }
