@@ -25,8 +25,8 @@ public class Arayuz {
             switch (secim){
 
                 case 1: System.out.println("Araçlar görüntüleniyor!");
-                    uzayistasyon1.AracGoruntule();
-                    uzayistasyon1.AracSecimiVeIslemMenusu(sc);
+                    uzayistasyon1.aracGoruntule();
+                    uzayistasyon1.aracSecimiVeIslemMenusu(sc);
                     break;
 
                 case 2: System.out.println("Depo görüntüleniyor!");
@@ -37,14 +37,14 @@ public class Arayuz {
                     break;
 
                 case 4: System.out.println("Yeni araç ekleyin!");
-                    uzayistasyon1.AracEkle();
+                    uzayistasyon1.aracEkle();
                     break;
 
                 case 5: System.out.println("Yakıt satın alın!");
-                    uzayAraci.SetYakitMiktari(sc.nextDouble());
+                    uzayAraci.setYakitMiktari(sc.nextDouble());
                     break;
 
-                case 6: System.out.println("Gezegenler görüntüleniyor!");
+                case 6: System.out.println("gezegenler görüntüleniyor!");
                     break;
 
                 case 7: System.out.println("Maden satın!");
