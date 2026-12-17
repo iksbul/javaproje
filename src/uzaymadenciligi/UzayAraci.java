@@ -4,6 +4,7 @@ public class UzayAraci {
     private String Model;
     private String Ad;
     private double DepoKapasitesi;
+    private double MadenMiktari = 0;
     private double YakitMiktari;
     private double YakitKapasitesi;
 
@@ -38,8 +39,16 @@ public class UzayAraci {
         return DepoKapasitesi;
     }
 
+    public double GetMadenMiktari() {
+        return MadenMiktari;
+    }
+
     public double GetYakitMiktari() {
         return YakitMiktari;
+    }
+
+    public double GetYakitKapasitesi() {
+        return YakitKapasitesi;
     }
 
     public boolean SetAd(String Ad) {
@@ -59,7 +68,7 @@ public class UzayAraci {
     }
 
     public boolean SetYakitMiktari(double EklenenYakitMiktari) {
-        if (EklenenYakitMiktari < 0 || EklenenYakitMiktari > DepoKapasitesi - YakitMiktari) {
+        if (EklenenYakitMiktari < 0 || EklenenYakitMiktari > YakitKapasitesi - YakitMiktari) {
             return false;
         }
         this.YakitMiktari += EklenenYakitMiktari;
