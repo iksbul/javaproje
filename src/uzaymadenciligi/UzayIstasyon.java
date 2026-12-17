@@ -42,15 +42,10 @@ public class UzayIstasyon {
                 -2-Taşıma Gemisi(MK2)---
                 -3-Taşıma Gemisi(MK3)---
 
-                ---Keşif Gemileri---
-                -4-Keşif Gemisi(MK1)---
-                -5-Keşif Gemisi(MK2)---
-                -6-Keşif Gemisi(MK3)---
-
                 ---Maden Gemileri---
-                -7-Maden Gemisi(MK1)---
-                -8-Maden Gemisi(MK2)---
-                -9-Maden Gemisi(MK3)---
+                -4-Maden Gemisi(MK1)---
+                -5-Maden Gemisi(MK2)---
+                -6-Maden Gemisi(MK3)---
                 """);
 
         int Secim = Sc.nextInt();
@@ -64,12 +59,9 @@ public class UzayIstasyon {
             case 1: ModelAdi = "TG.MK1"; break;
             case 2: ModelAdi = "TG.MK2"; break;
             case 3: ModelAdi = "TG.MK3"; break;
-            case 4: ModelAdi = "KG.MK1"; break;
-            case 5: ModelAdi = "KG.MK2"; break;
-            case 6: ModelAdi = "KG.MK3"; break;
-            case 7: ModelAdi = "MG.MK1"; break;
-            case 8: ModelAdi = "MG.MK2"; break;
-            case 9: ModelAdi = "MG.MK3"; break;
+            case 4: ModelAdi = "MG.MK1"; break;
+            case 5: ModelAdi = "MG.MK2"; break;
+            case 6: ModelAdi = "MG.MK3"; break;
 
             default:
                 System.out.println("Geçersiz model seçimi!");
@@ -88,18 +80,6 @@ public class UzayIstasyon {
             case "TG.MK3":
                 DepoKapasitesi=10000;
                 Hiz=20;
-                break;
-            case "KG.MK1":
-                DepoKapasitesi=300;
-                Hiz=50;
-                break;
-            case "KG.MK2":
-                DepoKapasitesi=400;
-                Hiz=70;
-                break;
-            case "KG.MK3":
-                DepoKapasitesi=500;
-                Hiz=100;
                 break;
             case "MG.MK1":
                 DepoKapasitesi=1000;
