@@ -5,9 +5,10 @@ import java.util.Scanner;
 public class Main{
     public static void main(String[] args)
     {
-        UzayIstasyon uzayistasyon1 = new UzayIstasyon();
-        UzayAraci uzayAraci1 = new UzayAraci();
+        uzayIstasyon uzayistasyon1 = new uzayIstasyon();
+        uzayAraci uzayAraci1 = new uzayAraci();
 
-            Arayuz.ui(uzayistasyon1);
+        uzayAraci uzayAraci = null;
+        Arayuz.ui(uzayistasyon1,uzayAraci);
     }
 }

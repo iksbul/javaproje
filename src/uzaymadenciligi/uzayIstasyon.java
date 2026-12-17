@@ -2,42 +2,54 @@ package uzaymadenciligi;
 
 import java.util.Scanner;
 
-public class UzayIstasyon {
-    private final UzayAraci[] araclar;
+public class uzayIstasyon {
+    private final uzayAraci[] araclar;
     private int aracSayisi = 0;
     private final gezegen[] gezegenler;
+    private int para=1000;
+    private static Scanner sc = new Scanner(System.in);
 
-    public UzayIstasyon() {
-        araclar = new UzayAraci[10];
+    public double getPara() {
+        return para;
+    }
+
+    public void setPara(double para) {
+        this.para += para;
+    }
+
+    public uzayIstasyon(uzayAraci[] araclar, int aracSayisi, gezegen[] gezegenler, int para) {
+        this.araclar = araclar;
+        this.aracSayisi = aracSayisi;
+        this.gezegenler = gezegenler;
+        this.para = para;
+    }
+
+    public uzayIstasyon() {
+        araclar = new uzayAraci[10];
 
         gezegenler = new gezegen[] {
-                new gezegen("Mars", 25, "Demir", 50000),
-                new gezegen("Venüs", 35, "Titanyum", 35000),
-                new gezegen("Merkür", 15, "Nikel", 42000)
+                new gezegen("Mars", 25, "Demir", 50),
+                new gezegen("Venüs", 35, "Titanyum", 35),
+                new gezegen("Merkür", 15, "Nikel", 42)
         };
     }
 
-    public void aracGoruntule() {
-        if (aracSayisi <= 0) {
-            System.out.println("Hangarda araç yok.");
-            return;
-        }
+    public void aracGoruntule()  {
+
 
         for (int i = 0; i < aracSayisi; i++) {
-            System.out.println("ad: " + araclar[i].getAd()
-                    + " model: " + araclar[i].getModel()
-                    + " Görev Durumu: " + araclar[i].getGorevdeMi()
-                    + " Depo: " + String.format("%.0f/%.0f",
-                    araclar[i].getMadenMiktari(),
-                    araclar[i].getDepoKapasitesi())
-                    + " Yakıt Deposu: " + String.format("%.0f/%.0f",
+            System.out.println((i+1)+"-Ad:" + araclar[i].getAd()
+                    + " \nModel:" + araclar[i].getModel()
+                    + " \nGörev Durumu:" + araclar[i].getGorevdeMi()
+                    + " \nDepo:" + String.format("%.0f/%.0f", araclar[i].getMadenMiktari(), araclar[i].getDepoKapasitesi())
+                    + " \nYakıt Deposu:" + String.format("%.0f/%.0f",
                     araclar[i].getYakitMiktari(),
                     araclar[i].getYakitKapasitesi())
-                    + "\n");
+                    + "\n------------------------");
         }
     }
 
-    public void aracSecimiVeIslemMenusu(Scanner sc) {
+    public void aracSecimiVeIslemMenusu() {
         if (aracSayisi == 0) {
             System.out.println("Seçilebilecek araç yok.");
             return;
@@ -51,7 +63,7 @@ public class UzayIstasyon {
             return;
         }
 
-        UzayAraci secilenArac = araclar[aracSecim - 1];
+        uzayAraci secilenArac = araclar[aracSecim - 1];
 
         System.out.println("\nSeçilen araç: " + secilenArac.getAd()
                 + " (" + secilenArac.getModel() + ")");
@@ -69,6 +81,7 @@ public class UzayIstasyon {
         switch (islemSecim) {
             case 1:
                 System.out.println("Seçilen araca yakıt alma ekranı açılıyor...");
+                yakitSatinAl(secilenArac);
                 break;
             case 2:
                 System.out.println("Seçilen araç göreve gönderme ekranı açılıyor...");
@@ -90,8 +103,6 @@ public class UzayIstasyon {
             System.out.println("Hangar dolu! Daha fazla araç ekleyemezsiniz.");
             return;
         }
-
-        Scanner sc = new Scanner(System.in);
 
         System.out.println("Ekleyeceğiniz aracın ismini giriniz:");
         String ad = sc.nextLine();
@@ -160,9 +171,52 @@ public class UzayIstasyon {
                 return;
         }
 
-        araclar[aracSayisi] = new UzayAraci(modelAdi,ad,depoKapasitesi,yakitMiktari,hiz,false,yakitKapasitesi);
+        araclar[aracSayisi] = new uzayAraci(
+                modelAdi,ad,depoKapasitesi,yakitMiktari,
+                hiz,false,yakitKapasitesi);
         aracSayisi++;
 
         System.out.println("Araç başarıyla eklendi!");
     }
+
+    public void yakitSatinAl(uzayAraci arac){
+
+        System.out.println("Ne kadar yakıt satin almak istersiniz?--("+ para +"$)\n" +
+                            "1-100L---200$\n" +
+                            "2-200L---350$\n" +
+                            "3-400L---500$\n");
+        int secim = sc.nextInt();
+          switch (secim){
+            case 1:
+                if(arac.getDepoKapasitesi()-arac.getYakitMiktari()>=100 && para>=200){
+                    arac.setYakitMiktari(100);
+                    setPara(-200);
+                    System.out.println("100L yakit alindi!");
+                    break;
+                }
+                System.out.println("İşlem başarısız. Lütfen paranızı ve kapasitenizi kontrol ediniz!");
+                break;
+            case 2:
+                if(arac.getDepoKapasitesi()-arac.getYakitMiktari()>=200 && para>=350){
+                    arac.setYakitMiktari(200);
+                    setPara(-350);
+                    System.out.println("200L yakit alindi!");
+                    break;
+                }
+                System.out.println("İşlem başarısız. Lütfen paranızı ve kapasitenizi kontrol ediniz!");
+                break;
+            case 3:
+                if(arac.getDepoKapasitesi()-arac.getYakitMiktari()>=400 && para>=500){
+                    arac.setYakitMiktari(400);
+                    setPara(-500);
+                    System.out.println("400L yakit alindi!");
+                    break;
+                }
+                System.out.println("İşlem başarısız. Lütfen paranızı ve kapasitenizi kontrol ediniz!");
+                break;
+
+        }
+
+    }
+
 }

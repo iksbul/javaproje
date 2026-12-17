@@ -12,4 +12,14 @@ public class gezegen {
         this.madenTuru = madenTuru;
         this.madenAgirligi = madenAgirligi;
     }
+
+    public static void görevBaslat(gezegen[] gezegenler,uzayIstasyon uzayIstasyon,uzayAraci uzayAraci){
+        if(arac)
+        for(int i =0;i<gezegenler.length;i++){
+            System.out.println("Göreve göndermek için geminizi seçin.\n");
+            uzayIstasyon.aracGoruntule();
+        }
+
+    }
+
 }

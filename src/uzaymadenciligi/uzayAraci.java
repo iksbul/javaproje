@@ -1,26 +1,31 @@
 package uzaymadenciligi;
 
-public class UzayAraci {
+public class uzayAraci {
     private String model;
     private String ad;
     private double depoKapasitesi;
     private double madenMiktari = 0;
-    private double yakitMiktari;
+    private static double yakitMiktari = 0;
     private double yakitKapasitesi;
+
 
     private double hiz;
     private boolean gorevdeMi = false;
 
 
 
-    public UzayAraci(String model, String ad, double depoKapasitesi, double yakitMiktari, double hiz, boolean gorevdeMi,double yakitKapasitesi) {
-        model = model;
-        ad = ad;
-        depoKapasitesi = depoKapasitesi;
-        yakitMiktari = yakitMiktari;
-        hiz = hiz;
-        gorevdeMi = gorevdeMi;
-        yakitKapasitesi = yakitKapasitesi;
+    public uzayAraci(String model, String ad, double depoKapasitesi, double yakitMiktari, double hiz, boolean gorevdeMi,double yakitKapasitesi) {
+        this.model = model;
+        this.ad = ad;
+        this.depoKapasitesi = depoKapasitesi;
+        this.yakitMiktari = yakitMiktari;
+        this.hiz = hiz;
+        this.gorevdeMi = gorevdeMi;
+        this.yakitKapasitesi = yakitKapasitesi;
+    }
+
+    public uzayAraci() {
+
     }
 
     public String getAd() {
@@ -43,7 +48,7 @@ public class UzayAraci {
         return madenMiktari;
     }
 
-    public double getYakitMiktari() {
+    public  double getYakitMiktari() {
         return yakitMiktari;
     }
 
