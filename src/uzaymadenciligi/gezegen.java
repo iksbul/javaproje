@@ -3,13 +3,13 @@ package uzaymadenciligi;
 public class gezegen {
     private String isim;
     private double mesafe;
-    private String madenturu;
+    private String madenTuru;
     private double madenAgirligi;
 
-    public gezegen(String isim, double mesafe, String madenturu, double madenAgirligi) {
+    public gezegen(String isim, double mesafe, String madenTuru, double madenAgirligi) {
         this.isim = isim;
         this.mesafe = mesafe;
-        this.madenturu = madenturu;
+        this.madenTuru = madenTuru;
         this.madenAgirligi = madenAgirligi;
     }
 }
