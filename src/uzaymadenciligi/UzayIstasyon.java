@@ -30,6 +30,54 @@ public class UzayIstasyon {
         }
     }
 
+    public void AracSecimiVeIslemMenusu(Scanner sc) {
+        if (AracSayisi == 0) {
+            System.out.println("Seçilebilecek araç yok.");
+            return;
+        }
+
+        System.out.println("İşlem yapmak istediğiniz aracın numarasını giriniz:");
+        int aracSecim = sc.nextInt();
+
+        if (aracSecim < 1 || aracSecim > AracSayisi) {
+            System.out.println("Geçersiz araç numarası!");
+            return;
+        }
+
+        UzayAraci secilenArac = Araclar[aracSecim - 1];
+
+        System.out.println("\\nSeçilen araç: " + secilenArac.GetAd()
+                + " (" + secilenArac.GetModel() + ")");
+        System.out.println("""
+                --- ARAÇ İŞLEMLERİ ---
+                1-) Yakıt al.
+                2-) Göreve gönder.
+                3-) Deposunu boşalt.
+                4-) İşlem yapmadan geri dön.
+                """);
+
+        System.out.println("Yapmak istediğiniz işlemi seçiniz:");
+        int islemSecim = sc.nextInt();
+
+        switch (islemSecim) {
+            case 1:
+                System.out.println("Seçilen araca yakıt alma ekranı açılıyor...");
+                break;
+            case 2:
+                System.out.println("Seçilen araç göreve gönderme ekranı açılıyor...");
+                break;
+            case 3:
+                System.out.println("Seçilen aracın deposunu boşaltma ekranı açılıyor...");
+                break;
+            case 4:
+                System.out.println("Araç üzerinde işlem yapılmadı.");
+                break;
+            default:
+                System.out.println("Geçersiz işlem seçimi!");
+                break;
+        }
+    }
+
     public void AracEkle() {
         if (AracSayisi >= Araclar.length) {
             System.out.println("Hangar dolu! Daha fazla araç ekleyemezsiniz.");
