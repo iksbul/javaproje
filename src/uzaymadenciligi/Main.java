@@ -8,7 +8,7 @@ public class Main{
         uzayIstasyon uzayistasyon1 = new uzayIstasyon();
         uzayAraci uzayAraci1 = new uzayAraci();
 
-        uzayAraci uzayAraci = null;
-        Arayuz.ui(uzayistasyon1,uzayAraci);
+
+        Arayuz.ui(uzayistasyon1,uzayAraci1);
     }
 }

@@ -7,7 +7,20 @@ public class uzayIstasyon {
     private int aracSayisi = 0;
     private final gezegen[] gezegenler;
     private int para=1000;
+    private double anaDepo=0;
     private static Scanner sc = new Scanner(System.in);
+
+    public gezegen[] getGezegenler() {
+        return gezegenler;
+    }
+
+    public int getAracSayisi() {
+        return aracSayisi;
+    }
+
+    public uzayAraci[] getAraclar() {
+        return araclar;
+    }
 
     public double getPara() {
         return para;
@@ -85,6 +98,7 @@ public class uzayIstasyon {
                 break;
             case 2:
                 System.out.println("Seçilen araç göreve gönderme ekranı açılıyor...");
+                gezegen.görevBaslat(getGezegenler(),this,sc);
                 break;
             case 3:
                 System.out.println("Seçilen aracın deposunu boşaltma ekranı açılıyor...");
