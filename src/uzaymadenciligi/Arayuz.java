@@ -26,6 +26,7 @@ public class Arayuz {
 
                 case 1: System.out.println("Araçlar görüntüleniyor!");
                     uzayistasyon1.AracGoruntule();
+                    uzayistasyon1.AracSecimiVeIslemMenusu(sc);
                     break;
 
                 case 2: System.out.println("Depo görüntüleniyor!");
