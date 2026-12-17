@@ -17,9 +17,12 @@ public class UzayIstasyon {
         }
 
         for (int i = 0; i < AracSayisi; i++) {
-            System.out.println("Ad:" + Araclar[i].GetAd()
-                    + " Model:" + Araclar[i].GetModel()
-                    + " Görev Durumu:" + Araclar[i].GetGorevdeMi()
+            System.out.println("Ad: " + Araclar[i].GetAd()
+                    + " Model: " + Araclar[i].GetModel()
+                    + " Görev Durumu: " + Araclar[i].GetGorevdeMi()
+                    + " Depo: " + String.format("%.0f/%.0f",
+                    Araclar[i].GetYakitMiktari(),
+                    Araclar[i].GetDepoKapasitesi())
                     + "\n");
         }
     }
