@@ -34,6 +34,14 @@ public class UzayAraci {
         return GorevdeMi;
     }
 
+    public double GetDepoKapasitesi() {
+        return DepoKapasitesi;
+    }
+
+    public double GetYakitMiktari() {
+        return YakitMiktari;
+    }
+
     public boolean SetAd(String Ad) {
         if (Ad == null || Ad.isBlank()) {
             return false;
