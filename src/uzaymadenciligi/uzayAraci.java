@@ -1,16 +1,16 @@
 package uzaymadenciligi;
 
 public class uzayAraci {
-    private String model;
-    private String ad;
-    private double depoKapasitesi;
+    private final String model;
+    private final String ad;
+    private final double depoKapasitesi;
     private double madenMiktari = 0;
     private static double yakitMiktari = 0;
-    private double yakitKapasitesi;
+    private final double yakitKapasitesi;
 
 
-    private double hiz;
-    private boolean gorevdeMi = false;
+    private final double hiz;
+    private boolean gorevdeMi;
 
 
 
@@ -18,15 +18,12 @@ public class uzayAraci {
         this.model = model;
         this.ad = ad;
         this.depoKapasitesi = depoKapasitesi;
-        this.yakitMiktari = yakitMiktari;
+        uzayAraci.yakitMiktari = yakitMiktari;
         this.hiz = hiz;
         this.gorevdeMi = gorevdeMi;
         this.yakitKapasitesi = yakitKapasitesi;
     }
 
-    public uzayAraci() {
-
-    }
 
     public double getHiz() {
         return hiz;
@@ -60,21 +57,11 @@ public class uzayAraci {
         return yakitKapasitesi;
     }
 
-    public boolean setAd(String ad) {
-        if (ad == null || ad.isBlank()) {
-            return false;
-        }
-        this.ad = ad;
-        return true;
-    }
 
     public void setMadenMiktari(double madenMiktari) {
         this.madenMiktari = madenMiktari;
     }
 
-    public void setModel(String model) {
-        this.model = model;
-    }
 
     public void setGorevdeMi(boolean gorevdeMi) {
         this.gorevdeMi = gorevdeMi;
@@ -94,9 +81,5 @@ public class uzayAraci {
         }
         yakitMiktari += EklenenYakitMiktari;
         return true;
-    }
-
-    public static void goruntule() {
-
     }
 }

@@ -37,7 +37,7 @@ public class gezegen {
         return madenAgirligi;
     }
 
-    public static void görevBaslat(gezegen[] gezegenler, uzayIstasyon uzayIstasyon, Scanner sc){
+    public static void gorevBaslat(gezegen[] gezegenler, uzayIstasyon uzayIstasyon, Scanner sc){
         CountDownLatch gorevBitti = new CountDownLatch(1);
         if(uzayIstasyon.getAracSayisi()<=0){
             System.out.println("Görev yapacak araç yok!");

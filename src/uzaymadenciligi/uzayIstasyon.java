@@ -1,9 +1,6 @@
 package uzaymadenciligi;
 import java.util.Scanner;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.ScheduledExecutorService;
 
 public class uzayIstasyon {
@@ -12,8 +9,7 @@ public class uzayIstasyon {
     private final gezegen[] gezegenler;
     private int para=1000;
     private double istasyonDepo=0;
-    private static Scanner sc = new Scanner(System.in);
-
+    public static Scanner sc = new Scanner(System.in);
     public double getIstasyonDepo() {
         return istasyonDepo;
     }
@@ -41,15 +37,13 @@ public class uzayIstasyon {
         return araclar;
     }
 
-    public double getPara() {
-        return para;
-    }
-
     public void setPara(double para) {
         this.para += para;
     }
 
-
+    public void setIstasyonDepo(double istasyonDepo) {
+        this.istasyonDepo = istasyonDepo;
+    }
 
     public uzayIstasyon() {
         araclar = new uzayAraci[10];
@@ -101,8 +95,7 @@ public class uzayIstasyon {
                 --- ARAÇ İŞLEMLERİ ---
                 1-) Yakıt al.
                 2-) Göreve gönder.
-                3-) Deposunu boşalt.
-                4-) İşlem yapmadan geri dön.
+                3-) İşlem yapmadan geri dön.
                 """);
 
         System.out.println("Yapmak istediğiniz işlemi seçiniz:");
@@ -115,12 +108,9 @@ public class uzayIstasyon {
                 break;
             case 2:
                 System.out.println("Seçilen araç göreve gönderme ekranı açılıyor...");
-                gezegen.görevBaslat(getGezegenler(),this,sc);
+                gezegen.gorevBaslat(getGezegenler(),this,sc);
                 break;
             case 3:
-                System.out.println("Seçilen aracın deposunu boşaltma ekranı açılıyor...");
-                break;
-            case 4:
                 System.out.println("Araç üzerinde işlem yapılmadı.");
                 break;
             default:
@@ -134,6 +124,7 @@ public class uzayIstasyon {
             System.out.println("Hangar dolu! Daha fazla araç ekleyemezsiniz.");
             return;
         }
+        sc.nextLine();
 
         System.out.println("Ekleyeceğiniz aracın ismini giriniz:");
         String ad = sc.nextLine();
@@ -153,9 +144,9 @@ public class uzayIstasyon {
 
         int secim = sc.nextInt();
 
-        String modelAdi = "";
-        double depoKapasitesi=0;
-        double hiz=0;
+        String modelAdi;
+        double depoKapasitesi;
+        double hiz;
         double yakitMiktari=0;
         double yakitKapasitesi=1000;
         switch (secim) {
