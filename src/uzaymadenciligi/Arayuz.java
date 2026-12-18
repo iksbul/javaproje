@@ -63,11 +63,11 @@ public class Arayuz {
                     System.out.println("Gezegenler görüntüleniyor!");
                     System.out.println("Gezegenler:\n");
 
-                    for (gezegen gezegen : gezegenler) {
+                    for (int j = 0; j < gezegenler.length; j++) {
                         System.out.println(
-                                gezegen.getIsim() + " -> " +
-                                        "Maden türü: " + gezegen.getMadenTuru() + " " +
-                                        "Mesafe: " + gezegen.getMesafe()
+                                gezegenler[j].getIsim() + " -> " +
+                                        "Maden türü: " + gezegenler[j].getMadenTuru() + " " +
+                                        "Mesafe: " + gezegenler[j].getMesafe()
                         );
                     }
                     break;

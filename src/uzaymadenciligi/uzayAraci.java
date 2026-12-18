@@ -1,29 +1,29 @@
+
 package uzaymadenciligi;
 
-public class uzayAraci {
+public abstract class uzayAraci {
+
     private final String model;
     private final String ad;
     private final double depoKapasitesi;
     private double madenMiktari = 0;
-    private static double yakitMiktari = 0;
+    private double yakitMiktari = 0;
     private final double yakitKapasitesi;
-
-
     private final double hiz;
     private boolean gorevdeMi;
 
+    public uzayAraci(String model, String ad, double depoKapasitesi,
+                     double yakitMiktari, double hiz, boolean gorevdeMi,
+                     double yakitKapasitesi) {
 
-
-    public uzayAraci(String model, String ad, double depoKapasitesi, double yakitMiktari, double hiz, boolean gorevdeMi,double yakitKapasitesi) {
         this.model = model;
         this.ad = ad;
         this.depoKapasitesi = depoKapasitesi;
-        uzayAraci.yakitMiktari = yakitMiktari;
+        this.yakitMiktari = yakitMiktari;
         this.hiz = hiz;
         this.gorevdeMi = gorevdeMi;
         this.yakitKapasitesi = yakitKapasitesi;
     }
-
 
     public double getHiz() {
         return hiz;
@@ -49,7 +49,7 @@ public class uzayAraci {
         return madenMiktari;
     }
 
-    public  double getYakitMiktari() {
+    public double getYakitMiktari() {
         return yakitMiktari;
     }
 
@@ -57,29 +57,32 @@ public class uzayAraci {
         return yakitKapasitesi;
     }
 
-
     public void setMadenMiktari(double madenMiktari) {
         this.madenMiktari = madenMiktari;
     }
-
 
     public void setGorevdeMi(boolean gorevdeMi) {
         this.gorevdeMi = gorevdeMi;
     }
 
     public boolean madenEkle(double miktar) {
-        if (madenMiktari + miktar > depoKapasitesi) {
+        if (madenMiktari + miktar > depoKapasitesi || miktar < 0) {
             return false;
         }
 
         madenMiktari += miktar;
         return true;
     }
-    public boolean setYakitMiktari(double EklenenYakitMiktari) {
-        if (EklenenYakitMiktari < 0 || EklenenYakitMiktari > yakitKapasitesi - yakitMiktari) {
+
+    public boolean setYakitMiktari(double eklenenYakitMiktari) {
+        if (eklenenYakitMiktari < 0 ||
+                eklenenYakitMiktari > yakitKapasitesi - yakitMiktari) {
             return false;
         }
-        yakitMiktari += EklenenYakitMiktari;
+
+        yakitMiktari += eklenenYakitMiktari;
         return true;
     }
+
+    public abstract void gorevYap();
 }
