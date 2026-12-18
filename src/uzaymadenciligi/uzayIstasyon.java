@@ -11,8 +11,16 @@ public class uzayIstasyon {
     private int aracSayisi = 0;
     private final gezegen[] gezegenler;
     private int para=1000;
-    private double anaDepo=0;
+    private double istasyonDepo=0;
     private static Scanner sc = new Scanner(System.in);
+
+    public double getIstasyonDepo() {
+        return istasyonDepo;
+    }
+
+    public void ekleIstasyonDepo(double istasyonDepo) {
+        this.istasyonDepo += istasyonDepo;
+    }
 
     private final ScheduledExecutorService zamanlayici =
             Executors.newScheduledThreadPool(1);
@@ -41,12 +49,7 @@ public class uzayIstasyon {
         this.para += para;
     }
 
-    public uzayIstasyon(uzayAraci[] araclar, int aracSayisi, gezegen[] gezegenler, int para) {
-        this.araclar = araclar;
-        this.aracSayisi = aracSayisi;
-        this.gezegenler = gezegenler;
-        this.para = para;
-    }
+
 
     public uzayIstasyon() {
         araclar = new uzayAraci[10];
@@ -79,7 +82,7 @@ public class uzayIstasyon {
             return;
         }
 
-        System.out.println("İşlem yapmak istediğiniz aracın numarasını giriniz:");
+        System.out.println("İşlem yapmak istediğiniz aracın numarasını giriniz(-1/exit):");
         int aracSecim = sc.nextInt();
 
         if (aracSecim < 1 || aracSecim > aracSayisi) {
@@ -205,6 +208,8 @@ public class uzayIstasyon {
         aracSayisi++;
 
         System.out.println("Araç başarıyla eklendi!");
+
+
     }
 
     public void yakitSatinAl(uzayAraci arac){

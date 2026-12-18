@@ -6,9 +6,9 @@ public class Main{
     public static void main(String[] args)
     {
         uzayIstasyon uzayistasyon1 = new uzayIstasyon();
-        uzayAraci uzayAraci1 = new uzayAraci();
 
 
-        Arayuz.ui(uzayistasyon1,uzayAraci1);
+
+        Arayuz.ui(uzayistasyon1);
     }
 }

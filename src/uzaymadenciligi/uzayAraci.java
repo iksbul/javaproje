@@ -68,6 +68,10 @@ public class uzayAraci {
         return true;
     }
 
+    public void setMadenMiktari(double madenMiktari) {
+        this.madenMiktari = madenMiktari;
+    }
+
     public void setModel(String model) {
         this.model = model;
     }
@@ -88,7 +92,7 @@ public class uzayAraci {
         if (EklenenYakitMiktari < 0 || EklenenYakitMiktari > yakitKapasitesi - yakitMiktari) {
             return false;
         }
-        this.yakitMiktari += EklenenYakitMiktari;
+        yakitMiktari += EklenenYakitMiktari;
         return true;
     }
 

@@ -8,10 +8,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class gezegen {
-    private String isim;
-    private double mesafe;
-    private String madenTuru;
-    private double madenAgirligi;
+    private final String isim;
+    private final double mesafe;
+    private final String madenTuru;
+    private final double madenAgirligi;
 
     public gezegen(String isim, double mesafe, String madenTuru, double madenAgirligi) {
         this.isim = isim;
@@ -65,6 +65,11 @@ public class gezegen {
             }
             int gezegenSecim = sc.nextInt();
             gezegen secilenGezegen = uzayIstasyon.getGezegenler()[gezegenSecim-1];
+        if(secilenArac.getYakitMiktari()<secilenGezegen.getMesafe()*2){
+            System.out.println("Yeterince yakitiniz yok.");
+            return;
+        }
+
 
 
 
@@ -123,7 +128,10 @@ public class gezegen {
                                     secilenArac.setGorevdeMi(false);
 
                                     System.out.println("\nGemi istasyona döndü!");
+                                    secilenArac.setYakitMiktari(-2*secilenArac.getYakitMiktari());
                                     System.out.print("\rToplanan maden: " + secilenArac.getMadenMiktari()+ secilenArac.getDepoKapasitesi());
+                                    uzayIstasyon.ekleIstasyonDepo(secilenArac.getMadenMiktari());
+                                    secilenArac.setMadenMiktari(0);
                                     gorevBitti.countDown();
 
                                 }
