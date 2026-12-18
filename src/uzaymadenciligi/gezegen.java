@@ -129,7 +129,7 @@ public class gezegen {
 
                                     System.out.println("\nGemi istasyona döndü!");
                                     secilenArac.setYakitMiktari(-2*secilenArac.getYakitMiktari());
-                                    System.out.print("\rToplanan maden: " + secilenArac.getMadenMiktari()+ secilenArac.getDepoKapasitesi());
+                                    System.out.print("\rToplanan maden: " + secilenArac.getMadenMiktari()+ "/"+secilenArac.getDepoKapasitesi());
                                     uzayIstasyon.ekleIstasyonDepo(secilenArac.getMadenMiktari());
                                     secilenArac.setMadenMiktari(0);
                                     gorevBitti.countDown();

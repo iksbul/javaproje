@@ -94,8 +94,7 @@ public class uzayIstasyon {
         System.out.println("""
                 --- ARAÇ İŞLEMLERİ ---
                 1-) Yakıt al.
-                2-) Göreve gönder.
-                3-) İşlem yapmadan geri dön.
+                2-) İşlem yapmadan geri dön.
                 """);
 
         System.out.println("Yapmak istediğiniz işlemi seçiniz:");
@@ -107,10 +106,6 @@ public class uzayIstasyon {
                 yakitSatinAl(secilenArac);
                 break;
             case 2:
-                System.out.println("Seçilen araç göreve gönderme ekranı açılıyor...");
-                gezegen.gorevBaslat(getGezegenler(),this,sc);
-                break;
-            case 3:
                 System.out.println("Araç üzerinde işlem yapılmadı.");
                 break;
             default:
@@ -192,13 +187,22 @@ public class uzayIstasyon {
                 System.out.println("Geçersiz model seçimi!");
                 return;
         }
+        if (secim < 4 && secim>0) {
+            araclar[aracSayisi] = new tasimaGemisi(
+                    modelAdi,ad,depoKapasitesi,yakitMiktari,
+                    hiz,false,yakitKapasitesi);
+            aracSayisi++;
+        }
+        else {
+            araclar[aracSayisi] = new madenGemisi(
+                    modelAdi,ad,depoKapasitesi,yakitMiktari,
+                    hiz,false,yakitKapasitesi);
+            aracSayisi++;
+            System.out.println("Araç başarıyla eklendi!");
 
-        araclar[aracSayisi] = new uzayAraci(
-                modelAdi,ad,depoKapasitesi,yakitMiktari,
-                hiz,false,yakitKapasitesi);
-        aracSayisi++;
+        }
 
-        System.out.println("Araç başarıyla eklendi!");
+
 
 
     }
