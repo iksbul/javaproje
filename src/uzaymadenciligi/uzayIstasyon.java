@@ -1,6 +1,10 @@
 package uzaymadenciligi;
-
 import java.util.Scanner;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ScheduledExecutorService;
 
 public class uzayIstasyon {
     private final uzayAraci[] araclar;
@@ -9,6 +13,13 @@ public class uzayIstasyon {
     private int para=1000;
     private double anaDepo=0;
     private static Scanner sc = new Scanner(System.in);
+
+    private final ScheduledExecutorService zamanlayici =
+            Executors.newScheduledThreadPool(1);
+
+    public ScheduledExecutorService getZamanlayici() {
+        return zamanlayici;
+    }
 
     public gezegen[] getGezegenler() {
         return gezegenler;
@@ -41,9 +52,9 @@ public class uzayIstasyon {
         araclar = new uzayAraci[10];
 
         gezegenler = new gezegen[] {
-                new gezegen("Mars", 25, "Demir", 50),
-                new gezegen("Venüs", 35, "Titanyum", 35),
-                new gezegen("Merkür", 15, "Nikel", 42)
+                new gezegen("Mars", 250, "Demir", 50),
+                new gezegen("Venüs", 350, "Titanyum", 35),
+                new gezegen("Merkür", 150, "Nikel", 42)
         };
     }
 
@@ -79,7 +90,10 @@ public class uzayIstasyon {
         uzayAraci secilenArac = araclar[aracSecim - 1];
 
         System.out.println("\nSeçilen araç: " + secilenArac.getAd()
-                + " (" + secilenArac.getModel() + ")");
+                + " (" + secilenArac.getModel() + ")"+" \nDepo:" + String.format("%.0f/%.0f", secilenArac.getMadenMiktari(), secilenArac.getDepoKapasitesi())
+                + " \nYakıt Deposu:" + String.format("%.0f/%.0f",
+                secilenArac.getYakitMiktari(),
+                secilenArac.getYakitKapasitesi()));
         System.out.println("""
                 --- ARAÇ İŞLEMLERİ ---
                 1-) Yakıt al.

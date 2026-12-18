@@ -35,7 +35,7 @@ public class Arayuz {
                     break;
 
                 case 3: System.out.println("Yeni maden görevi başlatın!");
-                gezegen.görevBaslat(uzayistasyon1.getGezegenler(), uzayistasyon1);
+                    gezegen.görevBaslat(uzayistasyon1.getGezegenler(), uzayistasyon1,sc);
                     break;
 
                 case 4: System.out.println("Yeni araç ekleyin!");

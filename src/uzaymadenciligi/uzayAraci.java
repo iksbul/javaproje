@@ -28,6 +28,10 @@ public class uzayAraci {
 
     }
 
+    public double getHiz() {
+        return hiz;
+    }
+
     public String getAd() {
         return ad;
     }
@@ -72,6 +76,14 @@ public class uzayAraci {
         this.gorevdeMi = gorevdeMi;
     }
 
+    public boolean madenEkle(double miktar) {
+        if (madenMiktari + miktar > depoKapasitesi) {
+            return false;
+        }
+
+        madenMiktari += miktar;
+        return true;
+    }
     public boolean setYakitMiktari(double EklenenYakitMiktari) {
         if (EklenenYakitMiktari < 0 || EklenenYakitMiktari > yakitKapasitesi - yakitMiktari) {
             return false;
